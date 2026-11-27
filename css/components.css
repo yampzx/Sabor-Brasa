@@ -1,0 +1,707 @@
+/* =========================================================
+   components.css
+   Piezas reutilizables: botones, enlaces, logo, header y menú,
+   pestañas, tarjetas, visor de galería y animación de aparición.
+
+   Clases que añadirá JavaScript (Etapa 4):
+   - html.js ............... JS está activo
+   - .site-header.is-scrolled  el usuario ya bajó de la parte superior
+   - .nav.is-open .......... menú móvil abierto
+   - body.nav-open ......... bloquea el scroll mientras el menú está abierto
+   - .nav__link[aria-current="true"]  sección visible en pantalla
+   - [data-reveal].is-visible  el elemento ya entró en pantalla
+   ========================================================= */
+
+
+/* ---------- BOTONES ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;                 /* tamaño mínimo cómodo para el dedo */
+  padding: 0.8rem 1.75rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+              border-color 0.25s var(--ease), box-shadow 0.25s var(--ease),
+              transform 0.25s var(--ease);
+}
+
+/* Texto oscuro sobre brasa: contraste 5,5:1. Con texto crema no llegaría ni a 3:1 */
+.btn--primary {
+  background-color: var(--color-brasa);
+  color: var(--color-carbon);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-brasa-claro);
+  box-shadow: 0 0 0 4px rgba(226, 103, 43, 0.22),
+              0 12px 32px -10px rgba(226, 103, 43, 0.7);
+}
+
+.btn--ghost {
+  border-color: rgba(244, 235, 221, 0.4);
+  color: var(--color-crema);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-ambar);
+  background-color: rgba(201, 162, 107, 0.12);
+  color: var(--color-ambar);
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding: 1rem 2.25rem;
+  font-size: 1.0625rem;
+}
+
+/* El levantamiento solo se aplica en dispositivos con ratón, para que no se "pegue" en pantallas táctiles */
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------- ENLACE DE TEXTO ---------- */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-ambar);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: var(--color-brasa-claro);
+  text-decoration-color: var(--color-brasa-claro);
+}
+
+
+/* ---------- LOGO ----------
+   Es texto real. El "&" se dibuja en ámbar y lleva un punto de brasa que brilla. */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22em;
+  color: var(--color-crema);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.logo__amp {
+  position: relative;
+  padding-right: 0.15em;
+  color: var(--color-ambar);
+  font-weight: 400;
+}
+
+.logo__amp::after {
+  content: "";
+  position: absolute;
+  top: 0.02em;
+  right: -0.05em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--color-brasa);
+  box-shadow: 0 0 0.5em 0.12em rgba(226, 103, 43, 0.65);
+}
+
+
+/* ---------- HEADER ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  /* Degradado suave para que el logo se lea sobre la foto del hero */
+  background: linear-gradient(to bottom, rgba(20, 16, 14, 0.7), rgba(20, 16, 14, 0));
+}
+
+/* Fondo sólido que aparece con transición. Se usa un pseudo-elemento porque los degradados no se pueden animar */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 16, 14, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.site-header.is-scrolled::before,
+.nav-open .site-header::before {
+  opacity: 1;
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: var(--header-h);
+}
+
+.js .header__inner {
+  flex-wrap: nowrap;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* --- Navegación: versión base (sin JavaScript) ---
+   Una fila de enlaces bajo el logo. Siempre funciona. */
+.nav {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--color-humo);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+/* Subrayado animado: nace de la izquierda al pasar el cursor */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background: var(--color-brasa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav__link:hover,
+.nav__link[aria-current="true"] {
+  color: var(--color-crema);
+}
+
+.nav__link:hover::after,
+.nav__link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Botón hamburguesa: oculto hasta que JavaScript esté activo */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease);
+}
+
+.nav-toggle:hover {
+  border-color: var(--color-ambar);
+}
+
+.nav-toggle__bar {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-crema);
+  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease);
+}
+
+/* Las tres barras se transforman en una X cuando el menú está abierto */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- Navegación móvil con JavaScript: panel que cae bajo el header --- */
+.js .nav-toggle {
+  display: flex;
+}
+
+.js .nav {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  order: 0;
+  flex-basis: auto;
+  padding: 1.5rem var(--gutter) 2rem;
+  overflow-y: auto;
+  background: var(--color-carbon);
+  /* visibility:hidden saca los enlaces del orden de tabulación mientras el panel está cerrado */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s;
+}
+
+.js .nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.js .nav__list {
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 0;
+}
+
+.js .nav__link {
+  display: block;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--color-crema);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.js .nav__link::after {
+  display: none;   /* en el panel móvil no usamos el subrayado animado */
+}
+
+.js .nav__link[aria-current="true"] {
+  color: var(--color-ambar);
+}
+
+body.nav-open {
+  overflow: hidden;   /* evita que la página se mueva detrás del menú abierto */
+}
+
+/* --- Escritorio: menú horizontal y sin hamburguesa --- */
+@media (min-width: 62.5rem) {
+  .header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .nav,
+  .js .nav {
+    position: static;
+    order: 0;
+    flex-basis: auto;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nav__list,
+  .js .nav__list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1.4rem;
+    padding-bottom: 0;
+  }
+
+  .nav__link,
+  .js .nav__link {
+    display: inline-block;
+    padding: 0.5rem 0;
+    border-bottom: 0;
+    color: var(--color-humo);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current="true"],
+  .js .nav__link:hover,
+  .js .nav__link[aria-current="true"] {
+    color: var(--color-crema);
+  }
+
+  .js .nav__link::after {
+    display: block;
+  }
+
+  .nav-toggle,
+  .js .nav-toggle {
+    display: none;
+  }
+}
+
+
+/* Móviles muy estrechos (hasta 380px): logo y botón más compactos para que quepan en una línea */
+@media (max-width: 23.75rem) {
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .header__actions {
+    gap: 0.5rem;
+  }
+
+  .header__actions .btn {
+    padding-inline: 0.9rem;
+    font-size: 0.875rem;
+  }
+}
+
+
+/* ---------- PESTAÑAS DEL MENÚ ---------- */
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-humo);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.tab:hover {
+  border-color: var(--color-ambar);
+  color: var(--color-crema);
+}
+
+/* Va después de :hover a propósito: con la misma especificidad, la última regla gana */
+.tab[aria-selected="true"] {
+  border-color: var(--color-crema);
+  background: var(--color-crema);
+  color: var(--color-carbon);
+}
+
+
+/* ---------- TARJETA DE PLATO (menú) ---------- */
+.dish {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--color-carbon);
+  transition: border-color 0.3s var(--ease);
+}
+
+.dish:hover {
+  border-color: rgba(201, 162, 107, 0.5);
+}
+
+.dish__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;   /* recorta la foto para llenar el marco sin deformarla */
+  transition: transform 0.8s var(--ease);
+}
+
+/* El cuerpo tiene fondo propio y z-index para quedar por encima de la foto cuando esta se agranda */
+.dish__body {
+  position: relative;
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--color-carbon);
+}
+
+.dish__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dish__name {
+  font-size: 1.25rem;
+}
+
+.dish__price {
+  flex: none;
+  color: var(--color-ambar);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dish__desc {
+  margin-top: 0.5rem;
+  color: var(--color-humo);
+  font-size: 0.9375rem;
+}
+
+
+/* ---------- TARJETA DE ESPECIALIDAD ---------- */
+.special {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--color-ceniza);
+}
+
+.special__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.special__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--color-ceniza);
+}
+
+.special__name {
+  font-size: 1.5rem;
+}
+
+.special__desc {
+  margin-top: 0.75rem;
+  color: var(--color-humo);
+}
+
+.special__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;      /* empuja el pie al fondo para que todas las tarjetas queden alineadas */
+  padding-top: 1.5rem;
+}
+
+.special__price {
+  color: var(--color-ambar);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+/* Zoom lento de las fotos solo con ratón */
+@media (hover: hover) {
+  .dish:hover .dish__img,
+  .special:hover .special__img {
+    transform: scale(1.05);
+  }
+}
+
+
+/* ---------- CARACTERÍSTICA (Experiencia) ----------
+   Sin caja: solo una línea fina arriba. Así no todo se vuelve "tarjeta". */
+.feature {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.feature__icon {
+  color: var(--color-ambar);
+  transition: color 0.3s var(--ease);
+}
+
+.feature:hover .feature__icon {
+  color: var(--color-brasa);
+}
+
+.feature__title {
+  margin-top: 1.25rem;
+  font-size: 1.375rem;
+}
+
+.feature__text {
+  margin-top: 0.5rem;
+  max-width: 24rem;
+  color: var(--color-humo);
+}
+
+
+/* ---------- VISOR DE GALERÍA (<dialog>) ----------
+   Importante: el estilo de display va sobre .lightbox[open]. Si lo pusiéramos
+   sobre .lightbox a secas, el visor se vería siempre, incluso cerrado. */
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-crema);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* la columna nunca supera el ancho de la pantalla */
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(10, 8, 6, 0.93);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox__figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  padding: 4.5rem 1rem 6rem;
+}
+
+.lightbox__img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 11rem);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox__caption {
+  color: var(--color-humo);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(244, 235, 221, 0.25);
+  border-radius: 50%;
+  background: rgba(244, 235, 221, 0.08);
+  color: var(--color-crema);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.lightbox__btn:hover {
+  border-color: var(--color-brasa);
+  background: var(--color-brasa);
+  color: var(--color-carbon);
+}
+
+.lightbox__btn--close {
+  top: 1rem;
+  right: 1rem;
+}
+
+/* En móvil, anterior y siguiente van abajo para no tapar la foto */
+.lightbox__btn--prev {
+  bottom: 1.25rem;
+  left: 1rem;
+}
+
+.lightbox__btn--next {
+  right: 1rem;
+  bottom: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .lightbox__figure {
+    padding: 4.5rem 6rem;
+  }
+
+  .lightbox__img {
+    max-height: calc(100dvh - 9rem);
+  }
+
+  .lightbox__btn--prev,
+  .lightbox__btn--next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__btn--prev {
+    left: 1.5rem;
+  }
+
+  .lightbox__btn--next {
+    right: 1.5rem;
+  }
+}
+
+
+/* ---------- APARICIÓN AL HACER SCROLL ----------
+   Los elementos solo se ocultan si JavaScript está activo (clase .js).
+   Si JS falla, el contenido se ve igual: nunca queda nada invisible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
