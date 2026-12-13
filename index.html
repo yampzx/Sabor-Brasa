@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sabor &amp; Brasa · Demo web | YD Studio</title>
+<meta content="Proyecto de demostración de YD Studio. Sabor &amp; Brasa. Los servicios, precios y reservas son ejemplos." name="description"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="#14100E" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<script>document.documentElement.classList.add("js");</script>
+<meta content="website" property="og:type"/>
+<meta content="es_CO" property="og:locale"/>
+<meta content="Sabor &amp; Brasa | Parrilla de leña en Barranquilla" property="og:title"/>
+<meta content="Demo de restaurante creada por YD Studio. No acepta reservas reales." property="og:description"/>
+<link href="media/favicon.svg" rel="icon"/><script defer="" src="js/main.js?v=2"></script><link href="vitrina.css?v=2" rel="stylesheet"/><script defer="" src="vitrina.js?v=2"></script></head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header" id="site-header">
+<div class="container header__inner">
+<a aria-label="Sabor y Brasa, ir al inicio" class="logo" href="#inicio">
+<span class="logo__word">Sabor</span>
+<span aria-hidden="true" class="logo__amp">&amp;</span>
+<span class="logo__word">Brasa</span>
+</a>
+<nav aria-label="Principal" class="nav">
+<ul class="nav__list" id="nav-menu">
+<li><a class="nav__link" href="#nosotros">Nosotros</a></li>
+<li><a class="nav__link" href="#menu">Menú</a></li>
+<li><a class="nav__link" href="#especialidades">Especialidades</a></li>
+<li><a class="nav__link" href="#galeria">Galería</a></li>
+<li><a class="nav__link" href="#experiencia">Experiencia</a></li>
+<li><a class="nav__link" href="#ubicacion">Ubicación</a></li>
+</ul>
+</nav>
+<div class="header__actions">
+<a aria-haspopup="dialog" class="btn btn--primary btn--sm" data-wa="reserva" href="#reservas" rel="noopener noreferrer">
+          Reservar<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+<button aria-controls="nav-menu" aria-expanded="false" class="nav-toggle" type="button">
+<span aria-hidden="true" class="nav-toggle__bar"></span>
+<span aria-hidden="true" class="nav-toggle__bar"></span>
+<span aria-hidden="true" class="nav-toggle__bar"></span>
+<span class="visually-hidden">Abrir menú de navegación</span>
+</button>
+</div>
+</div>
+</header>
+<main id="contenido">
+<section aria-labelledby="hero-title" class="hero" id="inicio">
+<div class="hero__media"><picture><source media="(max-width: 760px)" sizes="100vw" srcset="media/hero-s.webp 480w, media/hero-m.webp 768w"/><img alt="Parrilla de leña con llamas y brasas encendidas" fetchpriority="high" height="1136" src="media/hero.webp" width="1680"/></picture></div>
+<div class="container hero__content">
+<div class="yd-mark"><a aria-label="Proyecto de demostración: conocer YD Studio" href="https://yampzx.github.io/YD-Studio/" rel="noopener noreferrer" target="_blank">Demo   /   YD Studio ↗</a></div><h1 class="hero__title" id="hero-title">Fuego lento, mesa larga.</h1>
+<p class="hero__lead">Carnes a la parrilla de leña y cocina artesanal en el corazón de Barranquilla.</p>
+<div class="hero__actions">
+<a aria-haspopup="dialog" class="btn btn--primary" data-wa="reserva" href="#reservas" rel="noopener noreferrer">
+            Reservar mesa<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+<a class="btn btn--ghost" href="#menu">Ver menú</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="about-title" class="section about" id="nosotros">
+<div class="container about__grid">
+<div class="about__media">
+<img alt="Parrillero girando un corte de carne sobre las brasas" decoding="async" fetchpriority="low" height="295" loading="lazy" src="media/gal-2.webp" width="444"/>
+</div>
+<div class="about__text">
+<h2 class="section__title" id="about-title">Cocinamos con fuego y con paciencia</h2>
+<p>Sabor &amp; Brasa nació de una idea sencilla: que una buena carne no necesita disfraces. Trabajamos con leña de roble, cortes madurados en casa y productos de proveedores de la región Caribe.</p>
+<p>Cada plato pasa por la parrilla a su ritmo. Nada se apresura, porque el tiempo es el ingrediente que más se nota en la mesa.</p>
+<dl class="about__facts">
+<div>
+<dt>Año de apertura</dt>
+<dd>2016</dd>
+</div>
+<div>
+<dt>Días de maduración</dt>
+<dd>28</dd>
+</div>
+<div>
+<dt>Cocción</dt>
+<dd>100 % leña</dd>
+</div>
+</dl>
+</div>
+</div>
+</section>
+<section aria-labelledby="menu-title" class="section section--alt menu" id="menu">
+<div class="container">
+<header class="section__header">
+<h2 class="section__title" id="menu-title">El menú</h2>
+<p class="section__intro">Precios en pesos colombianos, impuestos incluidos. Los platos pueden cambiar según el producto del día.</p>
+</header>
+<div aria-label="Categorías del menú" class="menu__tabs" hidden="" role="tablist">
+<button aria-controls="panel-entradas" aria-selected="true" class="tab" id="tab-entradas" role="tab" type="button">Entradas</button>
+<button aria-controls="panel-parrilla" aria-selected="false" class="tab" id="tab-parrilla" role="tab" tabindex="-1" type="button">Parrilla</button>
+<button aria-controls="panel-casa" aria-selected="false" class="tab" id="tab-casa" role="tab" tabindex="-1" type="button">De la casa</button>
+<button aria-controls="panel-postres" aria-selected="false" class="tab" id="tab-postres" role="tab" tabindex="-1" type="button">Postres</button>
+<button aria-controls="panel-bebidas" aria-selected="false" class="tab" id="tab-bebidas" role="tab" tabindex="-1" type="button">Bebidas</button>
+</div>
+<div class="menu__panels">
+<div aria-labelledby="tab-entradas" class="menu-panel" id="panel-entradas" role="tabpanel">
+<h3 class="menu-panel__title">Entradas</h3>
+<ul class="menu-grid">
+<li class="dish">
+<img alt="Provoleta fundida servida en sartén con pan tostado" class="dish__img" decoding="async" height="473" loading="lazy" src="media/entrada-1.webp" width="710"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Provoleta a la brasa</h4>
+<data class="dish__price" value="28000">$28.000</data>
+</div>
+<p class="dish__desc">Queso provolone fundido al carbón, chimichurri de la casa y pan de masa madre.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Provoleta a la brasa" type="button">Consultar este plato</button></div>
+</li>
+<li class="dish">
+<img alt="Chorizo artesanal ahumado con arepa y hogao" class="dish__img" decoding="async" height="620" loading="lazy" src="media/entrada-2.webp" width="416"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Chorizo criollo ahumado</h4>
+<data class="dish__price" value="24000">$24.000</data>
+</div>
+<p class="dish__desc">Chorizo artesanal con arepa de maíz pilado y hogao costeño.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Chorizo criollo ahumado" type="button">Consultar este plato</button></div>
+</li>
+</ul>
+</div>
+<div aria-labelledby="tab-parrilla" class="menu-panel" id="panel-parrilla" role="tabpanel">
+<h3 class="menu-panel__title">Parrilla</h3>
+<ul class="menu-grid">
+<li class="dish">
+<img alt="Picaña asada cortada en láminas sobre tabla de madera" class="dish__img" decoding="async" height="202" loading="lazy" src="media/parrilla-1.webp" width="304"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Picaña a la leña, 300 g</h4>
+<data class="dish__price" value="76000">$76.000</data>
+</div>
+<p class="dish__desc">Corte jugoso con su capa de grasa, sal de mar y papa criolla al horno.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Picaña a la leña, 300 g" type="button">Consultar este plato</button></div>
+</li>
+<li class="dish">
+<img alt="Lomo fino a la parrilla con mantequilla de hierbas" class="dish__img" decoding="async" height="567" loading="lazy" src="media/parrilla-2.webp" width="416"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Lomo fino al carbón, 250 g</h4>
+<data class="dish__price" value="72000">$72.000</data>
+</div>
+<p class="dish__desc">Término a tu gusto, mantequilla de hierbas y vegetales asados.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Lomo fino al carbón, 250 g" type="button">Consultar este plato</button></div>
+</li>
+</ul>
+</div>
+<div aria-labelledby="tab-casa" class="menu-panel" id="panel-casa" role="tabpanel">
+<h3 class="menu-panel__title">De la casa</h3>
+<ul class="menu-grid">
+<li class="dish">
+<img alt="Arroz cremoso con costilla desmechada y plátano maduro" class="dish__img" decoding="async" height="203" loading="lazy" src="media/casa-1.webp" width="305"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Arroz de la casa</h4>
+<data class="dish__price" value="52000">$52.000</data>
+</div>
+<p class="dish__desc">Arroz cremoso con costilla desmechada, queso costeño y plátano maduro.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Arroz de la casa" type="button">Consultar este plato</button></div>
+</li>
+</ul>
+</div>
+<div aria-labelledby="tab-postres" class="menu-panel" id="panel-postres" role="tabpanel">
+<h3 class="menu-panel__title">Postres</h3>
+<ul class="menu-grid">
+<li class="dish">
+<img alt="Brownie de chocolate tibio con helado de vainilla" class="dish__img" decoding="async" height="203" loading="lazy" src="media/postre-1.webp" width="304"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Brownie ahumado</h4>
+<data class="dish__price" value="22000">$22.000</data>
+</div>
+<p class="dish__desc">Chocolate 70 %, helado de vainilla y una pizca de sal ahumada.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Brownie ahumado" type="button">Consultar este plato</button></div>
+</li>
+</ul>
+</div>
+<div aria-labelledby="tab-bebidas" class="menu-panel" id="panel-bebidas" role="tabpanel">
+<h3 class="menu-panel__title">Bebidas</h3>
+<ul class="menu-grid">
+<li class="dish">
+<img alt="Cóctel Old Fashioned con cáscara de naranja sobre hielo" class="dish__img" decoding="async" height="203" loading="lazy" src="media/bebida-1.webp" width="305"/>
+<div class="dish__body">
+<div class="dish__head">
+<h4 class="dish__name">Old Fashioned de brasa</h4>
+<data class="dish__price" value="34000">$34.000</data>
+</div>
+<p class="dish__desc">Ron añejo, panela ahumada y bitter de naranja.</p>
+<button aria-haspopup="dialog" class="yd-action" data-wa="plato" data-wa-dish="Old Fashioned de brasa" type="button">Consultar este plato</button></div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="specials-title" class="section specials" id="especialidades">
+<div class="container">
+<header class="section__header">
+<h2 class="section__title" id="specials-title">Las especialidades de la casa</h2>
+<p class="section__intro">Tres platos para compartir que explican mejor que nada cómo cocinamos.</p>
+</header>
+<ul class="specials__grid">
+<li class="special">
+<img alt="Tomahawk madurado recién salido de la parrilla" class="special__img" decoding="async" height="890" loading="lazy" sizes="(max-width:639px) 90vw, (max-width:999px) 40vw, 370px" src="media/esp-1.webp" srcset="media/esp-1-m.webp 536w, media/esp-1.webp 884w" width="884"/>
+<div class="special__body">
+<h3 class="special__name">Tomahawk madurado</h3>
+<p class="special__desc">Un kilo de corte con hueso, 28 días de maduración y cocción lenta sobre brasas. Para dos o tres personas.</p>
+<div class="special__foot">
+<data class="special__price" value="189000">$189.000</data>
+<a aria-haspopup="dialog" class="btn btn--ghost btn--sm" data-wa="plato" data-wa-dish="Tomahawk madurado" href="#reservas" rel="noopener noreferrer">
+                  Consultar por WhatsApp<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+</div>
+</div>
+</li>
+<li class="special">
+<img alt="Costillar de cerdo glaseado con salsa BBQ" class="special__img" decoding="async" height="203" loading="lazy" src="media/esp-2.webp" width="306"/>
+<div class="special__body">
+<h3 class="special__name">Costillar de la casa</h3>
+<p class="special__desc">Ocho horas de humo suave y un glaseado de panela y chipotle. Se desprende solo del hueso.</p>
+<div class="special__foot">
+<data class="special__price" value="98000">$98.000</data>
+<a aria-haspopup="dialog" class="btn btn--ghost btn--sm" data-wa="plato" data-wa-dish="Costillar de la casa" href="#reservas" rel="noopener noreferrer">
+                  Consultar por WhatsApp<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+</div>
+</div>
+</li>
+<li class="special">
+<img alt="Parrillada con variedad de carnes servida en tabla" class="special__img" decoding="async" height="890" loading="lazy" sizes="(max-width:639px) 90vw, (max-width:999px) 40vw, 370px" src="media/esp-3.webp" srcset="media/esp-3-m.webp 536w, media/esp-3.webp 884w" width="884"/>
+<div class="special__body">
+<h3 class="special__name">Parrillada Sabor &amp; Brasa</h3>
+<p class="special__desc">Picaña, lomo fino, chorizo criollo y costilla con tres guarniciones. Para dos personas.</p>
+<div class="special__foot">
+<data class="special__price" value="145000">$145.000</data>
+<a aria-haspopup="dialog" class="btn btn--ghost btn--sm" data-wa="plato" data-wa-dish="Parrillada Sabor &amp; Brasa" href="#reservas" rel="noopener noreferrer">
+                  Consultar por WhatsApp<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="gallery-title" class="section section--alt gallery" id="galeria">
+<div class="container">
+<header class="section__header">
+<h2 class="section__title" id="gallery-title">Galería</h2>
+<p class="section__intro">Un vistazo a la cocina, la sala y la mesa. Toca una foto para verla en grande.</p>
+</header>
+<ul class="gallery__grid">
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-1-full.webp">
+<img alt="Salón del restaurante con luz cálida y mesas de madera" decoding="async" fetchpriority="low" height="798" loading="lazy" src="media/gal-1.webp" width="532"/>
+</a>
+</li>
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-2.webp">
+<img alt="Parrillero girando un corte de carne sobre las brasas" decoding="async" fetchpriority="low" height="295" loading="lazy" src="media/gal-2.webp" width="444"/>
+</a>
+</li>
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-3.webp">
+<img alt="Mesa servida con platos de carnes y acompañamientos" decoding="async" fetchpriority="low" height="323" loading="lazy" src="media/gal-3.webp" width="579"/>
+</a>
+</li>
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-4.webp">
+<img alt="Brasas incandescentes en la parrilla" decoding="async" fetchpriority="low" height="200" loading="lazy" src="media/gal-4.webp" width="304"/>
+</a>
+</li>
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-5.webp">
+<img alt="Barra del restaurante con un cóctel recién servido" decoding="async" fetchpriority="low" height="612" loading="lazy" src="media/gal-5.webp" width="408"/>
+</a>
+</li>
+<li class="gallery__item">
+<a data-lightbox="" href="media/gal-6.webp">
+<img alt="Corte de carne dorándose en la parrilla" decoding="async" fetchpriority="low" height="408" loading="lazy" src="media/gal-6.webp" width="612"/>
+</a>
+</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="experience-title" class="section experience" id="experiencia">
+<div class="container">
+<header class="section__header">
+<h2 class="section__title" id="experience-title">Lo que nos hace distintos</h2>
+</header>
+<ul class="experience__grid">
+<li class="feature">
+<svg aria-hidden="true" class="feature__icon" fill="none" focusable="false" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32">
+<path d="M12 3c.8 3 4 4.6 4 8.2a4 4 0 0 1-8 0c0-1.5.6-2.7 1.6-3.7.1 1.2.8 1.9 1.6 2C11 7.8 11.3 5.5 12 3z"></path>
+</svg>
+<h3 class="feature__title">Fuego de leña real</h3>
+<p class="feature__text">Sin gas ni atajos. La leña de roble le da a cada corte su aroma y su costra.</p>
+</li>
+<li class="feature">
+<svg aria-hidden="true" class="feature__icon" fill="none" focusable="false" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M12 7v5l3 2"></path>
+</svg>
+<h3 class="feature__title">Cortes madurados en casa</h3>
+<p class="feature__text">Hasta 28 días en cámara propia para una carne más tierna y con más sabor.</p>
+</li>
+<li class="feature">
+<svg aria-hidden="true" class="feature__icon" fill="none" focusable="false" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32">
+<path d="M12 3v4"></path>
+<path d="M9 7h6l2.5 10h-11L9 7z"></path>
+<path d="M10 20h4"></path>
+</svg>
+<h3 class="feature__title">Ambiente a media luz</h3>
+<p class="feature__text">Madera, luz cálida y una cocina abierta para ver cómo se hace todo.</p>
+</li>
+<li class="feature">
+<svg aria-hidden="true" class="feature__icon" fill="none" focusable="false" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32">
+<path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3z"></path>
+<path d="M12 13v8"></path>
+<path d="M8 21h8"></path>
+</svg>
+<h3 class="feature__title">Coctelería de autor</h3>
+<p class="feature__text">Una carta corta de tragos que acompañan el humo y la brasa.</p>
+</li>
+<li class="feature">
+<svg aria-hidden="true" class="feature__icon" fill="none" focusable="false" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32">
+<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path>
+</svg>
+<h3 class="feature__title">Atención cercana</h3>
+<p class="feature__text">Te explicamos cada corte y cada término hasta que pidas justo lo que quieres.</p>
+</li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="location-title" class="section section--alt location" id="ubicacion">
+<div class="container">
+<header class="section__header">
+<h2 class="section__title" id="location-title">Dónde encontrarnos</h2>
+</header>
+<div class="location__grid">
+<div class="location__card">
+<h3 class="location__subtitle">Dirección</h3>
+<address class="location__address">
+              Carrera 52 # 84-20<br/>
+              Barrio El Prado<br/>
+              Barranquilla, Atlántico
+            </address>
+<p class="location__note">Dirección ficticia, usada solo para esta demostración.</p>
+</div>
+<div class="location__card">
+<h3 class="location__subtitle">Horarios</h3>
+<table class="hours">
+<caption class="visually-hidden">Horario de atención por día</caption>
+<thead class="visually-hidden">
+<tr><th scope="col">Día</th><th scope="col">Horario</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Lunes</th><td>Cerrado</td></tr>
+<tr><th scope="row">Martes a jueves</th><td>12:00 m. a 10:00 p. m.</td></tr>
+<tr><th scope="row">Viernes y sábado</th><td>12:00 m. a 12:00 a. m.</td></tr>
+<tr><th scope="row">Domingo</th><td>12:00 m. a 5:00 p. m.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="reservations-title" class="section reservations" id="reservas">
+<div class="container reservations__inner">
+<h2 class="section__title" id="reservations-title">Reserva tu mesa</h2>
+<p class="reservations__lead">Prueba cómo quedaría una consulta por WhatsApp. Esta página es una demostración y no recibe reservas reales.</p>
+<div class="reservations__actions">
+<a aria-haspopup="dialog" class="btn btn--primary btn--lg" data-wa="reserva" href="#reservas" rel="noopener noreferrer">
+            Reservar mesa<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+<a aria-haspopup="dialog" class="btn btn--ghost btn--lg" data-wa="evento" href="#reservas" rel="noopener noreferrer">
+            Grupos y eventos<span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+</div>
+<p class="reservations__small">¿Otra duda? <a aria-haspopup="dialog" class="link" data-wa="general" href="#reservas" rel="noopener noreferrer">Escríbenos<span class="visually-hidden"> (vista previa, sin envío)</span></a>.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer__grid">
+<div class="footer__brand">
+<a aria-label="Sabor y Brasa, volver al inicio" class="logo" href="#inicio">
+<span class="logo__word">Sabor</span>
+<span aria-hidden="true" class="logo__amp">&amp;</span>
+<span class="logo__word">Brasa</span>
+</a>
+<p>Parrilla de leña y cocina artesanal en Barranquilla.</p>
+</div>
+<nav aria-label="Pie de página" class="footer__nav">
+<h2 class="footer__title">Navegación</h2>
+<ul>
+<li><a class="link" href="#nosotros">Nosotros</a></li>
+<li><a class="link" href="#menu">Menú</a></li>
+<li><a class="link" href="#especialidades">Especialidades</a></li>
+<li><a class="link" href="#galeria">Galería</a></li>
+<li><a class="link" href="#experiencia">Experiencia</a></li>
+<li><a class="link" href="#ubicacion">Ubicación</a></li>
+</ul>
+</nav>
+<div class="footer__contact">
+<h2 class="footer__title">Contacto</h2>
+<ul>
+<li>Carrera 52 # 84-20, Barranquilla</li>
+<li>
+<a aria-haspopup="dialog" class="link" data-wa="general" href="#reservas" rel="noopener noreferrer">
+              WhatsApp <span class="visually-hidden"> (vista previa, sin envío)</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="footer__social"><h2 class="footer__title">Proyecto demo</h2><a class="link" href="https://yampzx.github.io/YD-Studio/">Conocer YD Studio ↗</a></div>
+</div>
+<div class="container footer__bottom">
+<p>© 2026 Sabor &amp; Brasa. Sitio de demostración de un restaurante ficticio.</p>
+<p>Diseñado por YD Studio</p>
+</div>
+</footer>
+<dialog aria-label="Visor de fotos" class="lightbox" id="lightbox">
+<button aria-label="Cerrar visor" class="lightbox__btn lightbox__btn--close" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+<button aria-label="Foto anterior" class="lightbox__btn lightbox__btn--prev" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M15 5l-7 7 7 7"></path></svg>
+</button>
+<button aria-label="Foto siguiente" class="lightbox__btn lightbox__btn--next" type="button">
+<svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+<figure class="lightbox__figure">
+<img alt="" class="lightbox__img" height="800" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1200"/>
+<figcaption class="lightbox__caption"></figcaption>
+</figure>
+</dialog>
+<a aria-label="Volver al inicio" class="yd-top" hidden="" href="#inicio">↑</a><dialog aria-labelledby="yd-title" class="yd-dialog" data-business="Sabor &amp; Brasa"><button aria-label="Cerrar vista previa" autofocus="" class="yd-x" type="button">×</button><small>DEMO · YD STUDIO</small><h2 id="yd-title">Así quedaría tu mensaje</h2><p>Vista previa de WhatsApp. No se envía ningún mensaje ni se registra una reserva.</p><label hidden="">Personas<select><option>1</option><option selected="">2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><output aria-live="polite"></output><a href="https://yampzx.github.io/YD-Studio/#contacto" rel="noopener noreferrer" target="_blank">Quiero una web así ↗</a></dialog></body>
+</html>
